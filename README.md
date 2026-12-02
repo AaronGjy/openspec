@@ -1,4 +1,4 @@
-# openspec
+# openspec 黑熊怪主刀
 OpenSpec 项目，Python 技术实现
 
 ## 项目简介
