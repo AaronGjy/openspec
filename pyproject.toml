@@ -1,5 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "openspec"
 version = "0.1.0"
-requires-python = ">=3.15"
-dependencies = []
+authors = [
+  { name="AaronGjy" }
+]
+description = "OpenSpec：自定义规范描述工具，yaml定义需求，自动生成文档、pydantic模型"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.0",
+  "pyyaml>=6.0",
+  "typer>=0.12"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0"
+]
+
+# 这个配置做好之后，终端直接敲 openspec 就能调用工具
+[project.scripts]
+openspec = "src.openspec.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
